@@ -1,0 +1,19 @@
+# STM32CubeIDE 빌드 결과물·워크스페이스
+Debug/
+Release/
+.metadata/
+*.elf
+*.o
+*.d
+*.su
+*.cyclo
+
+# KiCad 임시·백업
+*-backups/
+*.lck
+fp-info-cache
+keyautoplace.log
+_autosave-*
+*.kicad_prl
+*.step
+*.zip
