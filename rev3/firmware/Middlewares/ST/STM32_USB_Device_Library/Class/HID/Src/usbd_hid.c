@@ -90,6 +90,7 @@ EndBSPDependencies */
 static uint8_t USBD_HID_Init(USBD_HandleTypeDef *pdev, uint8_t cfgidx);
 static uint8_t USBD_HID_DeInit(USBD_HandleTypeDef *pdev, uint8_t cfgidx);
 static uint8_t USBD_HID_Setup(USBD_HandleTypeDef *pdev, USBD_SetupReqTypedef *req);
+static uint8_t USBD_HID_EP0_RxReady(USBD_HandleTypeDef *pdev); /* H70 수정 */
 static uint8_t USBD_HID_DataIn(USBD_HandleTypeDef *pdev, uint8_t epnum);
 #ifndef USE_USBD_COMPOSITE
 static uint8_t *USBD_HID_GetFSCfgDesc(uint16_t *length);
@@ -111,7 +112,7 @@ USBD_ClassTypeDef USBD_HID =
   USBD_HID_DeInit,
   USBD_HID_Setup,
   NULL,              /* EP0_TxSent */
-  NULL,              /* EP0_RxReady */
+  USBD_HID_EP0_RxReady, /* EP0_RxReady (H70 수정: SET_REPORT 데이터 수신) */
   USBD_HID_DataIn,   /* DataIn */
   NULL,              /* DataOut */
   NULL,              /* SOF */
@@ -266,8 +267,52 @@ __ALIGN_BEGIN static uint8_t HID_MOUSE_ReportDesc[HID_MOUSE_REPORT_DESC_SIZE] __
     0x75, 0x10,        //   REPORT_SIZE (16)
     0x95, 0x01,        //   REPORT_COUNT (1)
     0x81, 0x00,        //   INPUT (Data,Ary,Abs) - 한 번에 하나의 usage만 활성
+    0xC0,              // END_COLLECTION
+
+    // ---------- 설정 채널 (Report ID 3, Feature 32바이트) H70 수정 ----------
+    // 키 매핑 웹앱(WebHID)이 쓴다. 규격: docs/config-protocol.md
+    0x06, 0x60, 0xFF,  // USAGE_PAGE (Vendor 0xFF60)
+    0x09, 0x61,        // USAGE (0x61)
+    0xA1, 0x01,        // COLLECTION (Application)
+    0x85, 0x03,        //   REPORT_ID (3)
+    0x09, 0x62,        //   USAGE (0x62)
+    0x15, 0x00,        //   LOGICAL_MINIMUM (0)
+    0x26, 0xFF, 0x00,  //   LOGICAL_MAXIMUM (255)
+    0x75, 0x08,        //   REPORT_SIZE (8)
+    0x95, 0x20,        //   REPORT_COUNT (32)
+    0xB1, 0x02,        //   FEATURE (Data,Var,Abs)
     0xC0               // END_COLLECTION
 };
+
+/* H70 수정: SET_REPORT 데이터 단계 수신 버퍼 */
+#define H70_HID_CTL_MAX  64U
+__ALIGN_BEGIN static uint8_t H70_HidCtlBuf[H70_HID_CTL_MAX] __ALIGN_END;
+static uint8_t  H70_HidCtlType;
+static uint8_t  H70_HidCtlId;
+static uint16_t H70_HidCtlLen;
+static uint8_t  H70_HidCtlPending;
+
+__weak void USBD_HID_SetReportCallback(uint8_t type, uint8_t id, const uint8_t *data, uint16_t len)
+{
+  UNUSED(type); UNUSED(id); UNUSED(data); UNUSED(len);
+}
+
+__weak uint16_t USBD_HID_GetReportCallback(uint8_t type, uint8_t id, uint8_t *data, uint16_t maxLen)
+{
+  UNUSED(type); UNUSED(id); UNUSED(data); UNUSED(maxLen);
+  return 0U;
+}
+
+static uint8_t USBD_HID_EP0_RxReady(USBD_HandleTypeDef *pdev)
+{
+  UNUSED(pdev);
+  if (H70_HidCtlPending != 0U)
+  {
+    H70_HidCtlPending = 0U;
+    USBD_HID_SetReportCallback(H70_HidCtlType, H70_HidCtlId, H70_HidCtlBuf, H70_HidCtlLen);
+  }
+  return (uint8_t)USBD_OK;
+}
 
 static uint8_t HIDInEpAdd = HID_EPIN_ADDR;
 
@@ -396,6 +441,35 @@ static uint8_t USBD_HID_Setup(USBD_HandleTypeDef *pdev, USBD_SetupReqTypedef *re
 
         case USBD_HID_REQ_GET_IDLE:
           (void)USBD_CtlSendData(pdev, (uint8_t *)&hhid->IdleState, 1U);
+          break;
+
+        case USBD_HID_REQ_SET_REPORT: /* H70 수정: LED 출력, 설정 Feature */
+          H70_HidCtlType = (uint8_t)(req->wValue >> 8);
+          H70_HidCtlId   = (uint8_t)(req->wValue & 0xFFU);
+          H70_HidCtlLen  = MIN(req->wLength, (uint16_t)H70_HID_CTL_MAX);
+          if (H70_HidCtlLen == 0U)
+          {
+            USBD_HID_SetReportCallback(H70_HidCtlType, H70_HidCtlId, H70_HidCtlBuf, 0U);
+          }
+          else
+          {
+            H70_HidCtlPending = 1U;
+            (void)USBD_CtlPrepareRx(pdev, H70_HidCtlBuf, H70_HidCtlLen);
+          }
+          break;
+
+        case USBD_HID_REQ_GET_REPORT: /* H70 수정: 설정 Feature 응답 */
+          len = USBD_HID_GetReportCallback((uint8_t)(req->wValue >> 8), (uint8_t)(req->wValue & 0xFFU),
+                                           H70_HidCtlBuf, (uint16_t)H70_HID_CTL_MAX);
+          if (len == 0U)
+          {
+            USBD_CtlError(pdev, req);
+            ret = USBD_FAIL;
+          }
+          else
+          {
+            (void)USBD_CtlSendData(pdev, H70_HidCtlBuf, MIN(len, req->wLength));
+          }
           break;
 
         default:
@@ -627,7 +701,16 @@ static uint8_t USBD_HID_DataIn(USBD_HandleTypeDef *pdev, uint8_t epnum)
   be caused by  a new transfer before the end of the previous transfer */
   ((USBD_HID_HandleTypeDef *)pdev->pClassDataCmsit[pdev->classId])->state = USBD_HID_IDLE;
 
+  /* H70 수정: 전송 완료를 앱에 알린다 (대기 중인 리포트를 인터럽트에서 바로 이어 보냄) */
+  USBD_HID_TxCompleteCallback(pdev);
+
   return (uint8_t)USBD_OK;
+}
+
+/* H70 수정: 앱이 정의하지 않으면 아무것도 안 함 */
+__weak void USBD_HID_TxCompleteCallback(USBD_HandleTypeDef *pdev)
+{
+  UNUSED(pdev);
 }
 
 #ifndef USE_USBD_COMPOSITE

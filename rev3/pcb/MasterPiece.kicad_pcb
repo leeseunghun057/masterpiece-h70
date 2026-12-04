@@ -51402,7 +51402,7 @@
 			(uuid "4d7b17cc-7737-4793-b93e-c64b351e3350")
 		)
 		(embedded_fonts no)
-		(model "C:/Users/leese/Music/PCB/!_Library/KiCADv6/SON4_XL-0807RGBC-WS2812B_XLG.step"
+		(model "${KIPRJMOD}/3dmodels/SON4_XL-0807RGBC-WS2812B_XLG.step"
 			(offset
 				(xyz 0 0 0)
 			)

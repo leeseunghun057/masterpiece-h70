@@ -164,7 +164,7 @@ SECTIONS
   } >DTCMRAM AT> FLASH
   _sidtcm = LOADADDR(.dtcm_data);
   /* main.c의 부트로더 매직 값(DTCM 마지막 4바이트)과 겹치지 않게 */
-  ASSERT(_edtcm <= ORIGIN(DTCMRAM) + LENGTH(DTCMRAM) - 4, "DTCM overflow: boot magic word")
+  ASSERT(_edtcm <= ORIGIN(DTCMRAM) + LENGTH(DTCMRAM) - 8, "DTCM overflow: boot magic + ECC flush words")
 
   /* Uninitialized data section */
   . = ALIGN(4);

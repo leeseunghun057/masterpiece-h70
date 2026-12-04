@@ -70,6 +70,7 @@ void HAL_PCD_MspInit(PCD_HandleTypeDef* pcdHandle)
   if(pcdHandle->Instance==USB_OTG_HS)
   {
   /* USER CODE BEGIN USB_OTG_HS_MspInit 0 */
+  H70_UsbSpeedSelect(pcdHandle); /* HS 연결에 실패했던 부팅이면 FS로 (main.c) */
 
   /* USER CODE END USB_OTG_HS_MspInit 0 */
 

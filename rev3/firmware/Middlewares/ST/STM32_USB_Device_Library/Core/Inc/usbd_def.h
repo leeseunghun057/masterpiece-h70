@@ -27,6 +27,20 @@ extern "C" {
 /* Includes ------------------------------------------------------------------*/
 #include "usbd_conf.h"
 
+/* H70 수정 (usbd_conf.h는 CubeMX가 다시 만들므로 여기서 덮어쓴다) ----------
+ * HID_HS_BINTERVAL: CubeMX 기본 7 = 2^(7-1) 마이크로프레임 = 8 ms 폴링 -> 1 = 125 us
+ * HID_FS_BINTERVAL: 기본 10 ms -> 1 ms
+ * USBD_SELF_POWERED: 실제로는 USB 버스 전원 -> 0 (bmAttributes 0xA0)
+ * USBD_MAX_POWER: 실측 최대 430 mA (흰색 최대 + 스캔 루프, 2026-12-03) -> 500 mA 신고 (단위 2 mA) */
+#undef  HID_HS_BINTERVAL
+#define HID_HS_BINTERVAL   0x01U
+#undef  HID_FS_BINTERVAL
+#define HID_FS_BINTERVAL   0x01U   /* FS로 붙을 때도 1 ms (기본 10 ms) */
+#undef  USBD_SELF_POWERED
+#define USBD_SELF_POWERED  0U
+#undef  USBD_MAX_POWER
+#define USBD_MAX_POWER     0xFAU
+
 /** @addtogroup STM32_USBD_DEVICE_LIBRARY
   * @{
   */

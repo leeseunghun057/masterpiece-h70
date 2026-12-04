@@ -17,3 +17,4 @@ _autosave-*
 *.kicad_prl
 *.step
 *.zip
+*.launch

@@ -173,6 +173,7 @@ void PendSV_Handler(void)
 
   /* USER CODE END PendSV_IRQn 0 */
   /* USER CODE BEGIN PendSV_IRQn 1 */
+  H70_PendSV(); /* 설정 저장·RGB 적용·DFU (main.c) */
 
   /* USER CODE END PendSV_IRQn 1 */
 }
@@ -187,6 +188,8 @@ void SysTick_Handler(void)
   /* USER CODE END SysTick_IRQn 0 */
   HAL_IncTick();
   /* USER CODE BEGIN SysTick_IRQn 1 */
+  H70_UsbLinkWatch(); /* HS 연결 성공/실패 판정 (판정 뒤에는 바로 빠져나옴) */
+  H70_HoldTapWatch(); /* 홀드탭 시간이 지나면 스캔 루프에 알림 (누른 홀드탭 키가 없으면 바로 빠져나옴) */
 
   /* USER CODE END SysTick_IRQn 1 */
 }

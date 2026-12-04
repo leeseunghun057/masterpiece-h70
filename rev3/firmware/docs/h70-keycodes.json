@@ -1,0 +1,1024 @@
+{
+ "encoding": {
+  "1-255": "HID 키보드 usage (0xE0~0xE7 = 수식키)",
+  "5000-5999": "특수 기능 (레이어, RGB, 부트로더 등)",
+  "MEDIA_SHIFTING(10000)+usage": "Consumer usage (미디어 키)",
+  "HOLDTAP_SHIFTING(30000)+kc": "짧게=kc, 길게=같은 자리 레이어1 키코드",
+  "HOLDTAP_SHIFTING2(50000)+kc": "짧게=kc, 누르는 동안 레이어1(Fn)"
+ },
+ "shifting": {
+  "MEDIA_SHIFTING": 10000,
+  "HOLDTAP_SHIFTING": 30000,
+  "HOLDTAP_SHIFTING2": 50000
+ },
+ "keycodes": [
+  {
+   "name": "KC_A",
+   "expr": "0x04",
+   "comment": "",
+   "value": 4
+  },
+  {
+   "name": "KC_B",
+   "expr": "0x05",
+   "comment": "",
+   "value": 5
+  },
+  {
+   "name": "KC_C",
+   "expr": "0x06",
+   "comment": "",
+   "value": 6
+  },
+  {
+   "name": "KC_D",
+   "expr": "0x07",
+   "comment": "",
+   "value": 7
+  },
+  {
+   "name": "KC_E",
+   "expr": "0x08",
+   "comment": "",
+   "value": 8
+  },
+  {
+   "name": "KC_F",
+   "expr": "0x09",
+   "comment": "",
+   "value": 9
+  },
+  {
+   "name": "KC_G",
+   "expr": "0x0A",
+   "comment": "",
+   "value": 10
+  },
+  {
+   "name": "KC_H",
+   "expr": "0x0B",
+   "comment": "",
+   "value": 11
+  },
+  {
+   "name": "KC_I",
+   "expr": "0x0C",
+   "comment": "",
+   "value": 12
+  },
+  {
+   "name": "KC_J",
+   "expr": "0x0D",
+   "comment": "",
+   "value": 13
+  },
+  {
+   "name": "KC_K",
+   "expr": "0x0E",
+   "comment": "",
+   "value": 14
+  },
+  {
+   "name": "KC_L",
+   "expr": "0x0F",
+   "comment": "",
+   "value": 15
+  },
+  {
+   "name": "KC_M",
+   "expr": "0x10",
+   "comment": "",
+   "value": 16
+  },
+  {
+   "name": "KC_N",
+   "expr": "0x11",
+   "comment": "",
+   "value": 17
+  },
+  {
+   "name": "KC_O",
+   "expr": "0x12",
+   "comment": "",
+   "value": 18
+  },
+  {
+   "name": "KC_P",
+   "expr": "0x13",
+   "comment": "",
+   "value": 19
+  },
+  {
+   "name": "KC_Q",
+   "expr": "0x14",
+   "comment": "",
+   "value": 20
+  },
+  {
+   "name": "KC_R",
+   "expr": "0x15",
+   "comment": "",
+   "value": 21
+  },
+  {
+   "name": "KC_S",
+   "expr": "0x16",
+   "comment": "",
+   "value": 22
+  },
+  {
+   "name": "KC_T",
+   "expr": "0x17",
+   "comment": "",
+   "value": 23
+  },
+  {
+   "name": "KC_U",
+   "expr": "0x18",
+   "comment": "",
+   "value": 24
+  },
+  {
+   "name": "KC_V",
+   "expr": "0x19",
+   "comment": "",
+   "value": 25
+  },
+  {
+   "name": "KC_W",
+   "expr": "0x1A",
+   "comment": "",
+   "value": 26
+  },
+  {
+   "name": "KC_X",
+   "expr": "0x1B",
+   "comment": "",
+   "value": 27
+  },
+  {
+   "name": "KC_Y",
+   "expr": "0x1C",
+   "comment": "",
+   "value": 28
+  },
+  {
+   "name": "KC_Z",
+   "expr": "0x1D",
+   "comment": "Numbers",
+   "value": 29
+  },
+  {
+   "name": "KC_1",
+   "expr": "0x1E",
+   "comment": "",
+   "value": 30
+  },
+  {
+   "name": "KC_2",
+   "expr": "0x1F",
+   "comment": "",
+   "value": 31
+  },
+  {
+   "name": "KC_3",
+   "expr": "0x20",
+   "comment": "",
+   "value": 32
+  },
+  {
+   "name": "KC_4",
+   "expr": "0x21",
+   "comment": "",
+   "value": 33
+  },
+  {
+   "name": "KC_5",
+   "expr": "0x22",
+   "comment": "",
+   "value": 34
+  },
+  {
+   "name": "KC_6",
+   "expr": "0x23",
+   "comment": "",
+   "value": 35
+  },
+  {
+   "name": "KC_7",
+   "expr": "0x24",
+   "comment": "",
+   "value": 36
+  },
+  {
+   "name": "KC_8",
+   "expr": "0x25",
+   "comment": "",
+   "value": 37
+  },
+  {
+   "name": "KC_9",
+   "expr": "0x26",
+   "comment": "",
+   "value": 38
+  },
+  {
+   "name": "KC_0",
+   "expr": "0x27",
+   "comment": "Special & Control Keys",
+   "value": 39
+  },
+  {
+   "name": "KC_ENT",
+   "expr": "0x28",
+   "comment": "Enter",
+   "value": 40
+  },
+  {
+   "name": "KC_ESC",
+   "expr": "0x29",
+   "comment": "Escape",
+   "value": 41
+  },
+  {
+   "name": "KC_BSPC",
+   "expr": "0x2A",
+   "comment": "Backspace",
+   "value": 42
+  },
+  {
+   "name": "KC_TAB",
+   "expr": "0x2B",
+   "comment": "Tab",
+   "value": 43
+  },
+  {
+   "name": "KC_SPC",
+   "expr": "0x2C",
+   "comment": "Spacebar",
+   "value": 44
+  },
+  {
+   "name": "KC_MINS",
+   "expr": "0x2D",
+   "comment": "- _",
+   "value": 45
+  },
+  {
+   "name": "KC_EQL",
+   "expr": "0x2E",
+   "comment": "= +",
+   "value": 46
+  },
+  {
+   "name": "KC_LBRC",
+   "expr": "0x2F",
+   "comment": "[ {",
+   "value": 47
+  },
+  {
+   "name": "KC_RBRC",
+   "expr": "0x30",
+   "comment": "] }",
+   "value": 48
+  },
+  {
+   "name": "KC_BSLS",
+   "expr": "0x31",
+   "comment": "\\ |",
+   "value": 49
+  },
+  {
+   "name": "KC_SCLN",
+   "expr": "0x33",
+   "comment": "; :",
+   "value": 51
+  },
+  {
+   "name": "KC_QUOT",
+   "expr": "0x34",
+   "comment": "' \"",
+   "value": 52
+  },
+  {
+   "name": "KC_GRAVE",
+   "expr": "0x35",
+   "comment": "` ~",
+   "value": 53
+  },
+  {
+   "name": "KC_COMM",
+   "expr": "0x36",
+   "comment": ", <",
+   "value": 54
+  },
+  {
+   "name": "KC_DOT",
+   "expr": "0x37",
+   "comment": ". >",
+   "value": 55
+  },
+  {
+   "name": "KC_SLSH",
+   "expr": "0x38",
+   "comment": "/ ?",
+   "value": 56
+  },
+  {
+   "name": "KC_CAPS",
+   "expr": "0x39",
+   "comment": "Caps Lock",
+   "value": 57
+  },
+  {
+   "name": "KC_LANG1",
+   "expr": "0x90",
+   "comment": "Korean/English (한/영)",
+   "value": 144
+  },
+  {
+   "name": "KC_LANG2",
+   "expr": "0x91",
+   "comment": "Hanja (한자)",
+   "value": 145
+  },
+  {
+   "name": "KC_NUHS",
+   "expr": "0x32",
+   "comment": "Non-US # ~",
+   "value": 50
+  },
+  {
+   "name": "KC_NUBS",
+   "expr": "0x64",
+   "comment": "Non-US \\ |",
+   "value": 100
+  },
+  {
+   "name": "KC_APP",
+   "expr": "0x65",
+   "comment": "Application / Context Menu",
+   "value": 101
+  },
+  {
+   "name": "KC_F1",
+   "expr": "0x3A",
+   "comment": "",
+   "value": 58
+  },
+  {
+   "name": "KC_F2",
+   "expr": "0x3B",
+   "comment": "",
+   "value": 59
+  },
+  {
+   "name": "KC_F3",
+   "expr": "0x3C",
+   "comment": "",
+   "value": 60
+  },
+  {
+   "name": "KC_F4",
+   "expr": "0x3D",
+   "comment": "",
+   "value": 61
+  },
+  {
+   "name": "KC_F5",
+   "expr": "0x3E",
+   "comment": "",
+   "value": 62
+  },
+  {
+   "name": "KC_F6",
+   "expr": "0x3F",
+   "comment": "",
+   "value": 63
+  },
+  {
+   "name": "KC_F7",
+   "expr": "0x40",
+   "comment": "",
+   "value": 64
+  },
+  {
+   "name": "KC_F8",
+   "expr": "0x41",
+   "comment": "",
+   "value": 65
+  },
+  {
+   "name": "KC_F9",
+   "expr": "0x42",
+   "comment": "",
+   "value": 66
+  },
+  {
+   "name": "KC_F10",
+   "expr": "0x43",
+   "comment": "",
+   "value": 67
+  },
+  {
+   "name": "KC_F11",
+   "expr": "0x44",
+   "comment": "",
+   "value": 68
+  },
+  {
+   "name": "KC_F12",
+   "expr": "0x45",
+   "comment": "Extended Function Keys",
+   "value": 69
+  },
+  {
+   "name": "KC_F13",
+   "expr": "0x68",
+   "comment": "",
+   "value": 104
+  },
+  {
+   "name": "KC_F14",
+   "expr": "0x69",
+   "comment": "",
+   "value": 105
+  },
+  {
+   "name": "KC_F15",
+   "expr": "0x6A",
+   "comment": "",
+   "value": 106
+  },
+  {
+   "name": "KC_F16",
+   "expr": "0x6B",
+   "comment": "",
+   "value": 107
+  },
+  {
+   "name": "KC_F17",
+   "expr": "0x6C",
+   "comment": "",
+   "value": 108
+  },
+  {
+   "name": "KC_F18",
+   "expr": "0x6D",
+   "comment": "",
+   "value": 109
+  },
+  {
+   "name": "KC_F19",
+   "expr": "0x6E",
+   "comment": "",
+   "value": 110
+  },
+  {
+   "name": "KC_F20",
+   "expr": "0x6F",
+   "comment": "",
+   "value": 111
+  },
+  {
+   "name": "KC_F21",
+   "expr": "0x70",
+   "comment": "",
+   "value": 112
+  },
+  {
+   "name": "KC_F22",
+   "expr": "0x71",
+   "comment": "",
+   "value": 113
+  },
+  {
+   "name": "KC_F23",
+   "expr": "0x72",
+   "comment": "",
+   "value": 114
+  },
+  {
+   "name": "KC_F24",
+   "expr": "0x73",
+   "comment": "Navigation Cluster",
+   "value": 115
+  },
+  {
+   "name": "KC_INS",
+   "expr": "0x49",
+   "comment": "",
+   "value": 73
+  },
+  {
+   "name": "KC_HOME",
+   "expr": "0x4A",
+   "comment": "",
+   "value": 74
+  },
+  {
+   "name": "KC_PGUP",
+   "expr": "0x4B",
+   "comment": "",
+   "value": 75
+  },
+  {
+   "name": "KC_DEL",
+   "expr": "0x4C",
+   "comment": "",
+   "value": 76
+  },
+  {
+   "name": "KC_END",
+   "expr": "0x4D",
+   "comment": "",
+   "value": 77
+  },
+  {
+   "name": "KC_PGDN",
+   "expr": "0x4E",
+   "comment": "",
+   "value": 78
+  },
+  {
+   "name": "KC_RGHT",
+   "expr": "0x4F",
+   "comment": "Right Arrow",
+   "value": 79
+  },
+  {
+   "name": "KC_LEFT",
+   "expr": "0x50",
+   "comment": "Left Arrow",
+   "value": 80
+  },
+  {
+   "name": "KC_DOWN",
+   "expr": "0x51",
+   "comment": "Down Arrow",
+   "value": 81
+  },
+  {
+   "name": "KC_UP",
+   "expr": "0x52",
+   "comment": "Up Arrow",
+   "value": 82
+  },
+  {
+   "name": "KC_PSCR",
+   "expr": "0x46",
+   "comment": "PrintScreen",
+   "value": 70
+  },
+  {
+   "name": "KC_SCRL",
+   "expr": "0x47",
+   "comment": "Scroll Lock",
+   "value": 71
+  },
+  {
+   "name": "KC_PAUS",
+   "expr": "0x48",
+   "comment": "Pause / Break",
+   "value": 72
+  },
+  {
+   "name": "KC_NUM",
+   "expr": "0x53",
+   "comment": "Num Lock",
+   "value": 83
+  },
+  {
+   "name": "KC_PSLS",
+   "expr": "0x54",
+   "comment": "Keypad /",
+   "value": 84
+  },
+  {
+   "name": "KC_PAST",
+   "expr": "0x55",
+   "comment": "Keypad *",
+   "value": 85
+  },
+  {
+   "name": "KC_PMNS",
+   "expr": "0x56",
+   "comment": "Keypad -",
+   "value": 86
+  },
+  {
+   "name": "KC_PPLS",
+   "expr": "0x57",
+   "comment": "Keypad +",
+   "value": 87
+  },
+  {
+   "name": "KC_PENT",
+   "expr": "0x58",
+   "comment": "Keypad Enter",
+   "value": 88
+  },
+  {
+   "name": "KC_P1",
+   "expr": "0x59",
+   "comment": "",
+   "value": 89
+  },
+  {
+   "name": "KC_P2",
+   "expr": "0x5A",
+   "comment": "",
+   "value": 90
+  },
+  {
+   "name": "KC_P3",
+   "expr": "0x5B",
+   "comment": "",
+   "value": 91
+  },
+  {
+   "name": "KC_P4",
+   "expr": "0x5C",
+   "comment": "",
+   "value": 92
+  },
+  {
+   "name": "KC_P5",
+   "expr": "0x5D",
+   "comment": "",
+   "value": 93
+  },
+  {
+   "name": "KC_P6",
+   "expr": "0x5E",
+   "comment": "",
+   "value": 94
+  },
+  {
+   "name": "KC_P7",
+   "expr": "0x5F",
+   "comment": "",
+   "value": 95
+  },
+  {
+   "name": "KC_P8",
+   "expr": "0x60",
+   "comment": "",
+   "value": 96
+  },
+  {
+   "name": "KC_P9",
+   "expr": "0x61",
+   "comment": "",
+   "value": 97
+  },
+  {
+   "name": "KC_P0",
+   "expr": "0x62",
+   "comment": "",
+   "value": 98
+  },
+  {
+   "name": "KC_PDOT",
+   "expr": "0x63",
+   "comment": "Keypad .",
+   "value": 99
+  },
+  {
+   "name": "KC_PEQL",
+   "expr": "0x67",
+   "comment": "Keypad =",
+   "value": 103
+  },
+  {
+   "name": "KC_EXEC",
+   "expr": "0x74",
+   "comment": "Execute",
+   "value": 116
+  },
+  {
+   "name": "KC_HELP",
+   "expr": "0x75",
+   "comment": "Help",
+   "value": 117
+  },
+  {
+   "name": "KC_STOP",
+   "expr": "0x78",
+   "comment": "Stop",
+   "value": 120
+  },
+  {
+   "name": "KC_AGIN",
+   "expr": "0x79",
+   "comment": "Again (Redo)",
+   "value": 121
+  },
+  {
+   "name": "KC_UNDO",
+   "expr": "0x7A",
+   "comment": "Undo",
+   "value": 122
+  },
+  {
+   "name": "KC_CUT",
+   "expr": "0x7B",
+   "comment": "Cut",
+   "value": 123
+  },
+  {
+   "name": "KC_COPY",
+   "expr": "0x7C",
+   "comment": "Copy",
+   "value": 124
+  },
+  {
+   "name": "KC_PSTE",
+   "expr": "0x7D",
+   "comment": "Paste",
+   "value": 125
+  },
+  {
+   "name": "KC_FIND",
+   "expr": "0x7E",
+   "comment": "Find",
+   "value": 126
+  },
+  {
+   "name": "KC_LCTL",
+   "expr": "0xE0",
+   "comment": "",
+   "value": 224
+  },
+  {
+   "name": "KC_LSFT",
+   "expr": "0xE1",
+   "comment": "",
+   "value": 225
+  },
+  {
+   "name": "KC_LALT",
+   "expr": "0xE2",
+   "comment": "",
+   "value": 226
+  },
+  {
+   "name": "KC_LGUI",
+   "expr": "0xE3",
+   "comment": "",
+   "value": 227
+  },
+  {
+   "name": "KC_RCTL",
+   "expr": "0xE4",
+   "comment": "",
+   "value": 228
+  },
+  {
+   "name": "KC_RSFT",
+   "expr": "0xE5",
+   "comment": "",
+   "value": 229
+  },
+  {
+   "name": "KC_RALT",
+   "expr": "0xE6",
+   "comment": "",
+   "value": 230
+  },
+  {
+   "name": "KC_RGUI",
+   "expr": "0xE7",
+   "comment": "Layer Control",
+   "value": 231
+  },
+  {
+   "name": "KC_FN1",
+   "expr": "5000",
+   "comment": "Press to Layer 1",
+   "value": 5000
+  },
+  {
+   "name": "KC_TD0",
+   "expr": "5001",
+   "comment": "Switch Layer to 0",
+   "value": 5001
+  },
+  {
+   "name": "KC_TD1",
+   "expr": "5002",
+   "comment": "Switch Layer to 1",
+   "value": 5002
+  },
+  {
+   "name": "KC_BRIU",
+   "expr": "5100",
+   "comment": "",
+   "value": 5100
+  },
+  {
+   "name": "KC_BRID",
+   "expr": "5101",
+   "comment": "",
+   "value": 5101
+  },
+  {
+   "name": "KC_RTOG",
+   "expr": "5102",
+   "comment": "RGB 끄기/켜기 (밝기 0 <-> 이전 밝기)",
+   "value": 5102
+  },
+  {
+   "name": "KC_HUEU",
+   "expr": "5104",
+   "comment": "RGB 색상 + (색상환 다음, 끝에서 흰색)",
+   "value": 5104
+  },
+  {
+   "name": "KC_HUED",
+   "expr": "5105",
+   "comment": "RGB 색상 -",
+   "value": 5105
+  },
+  {
+   "name": "KC_F072_DFU",
+   "expr": "5202",
+   "comment": "F072(RGB 컨트롤러)를 USB DFU 모드로 (SEL 펄스 명령)",
+   "value": 5202
+  },
+  {
+   "name": "KC_BOOT",
+   "expr": "5200",
+   "comment": "",
+   "value": 5200
+  },
+  {
+   "name": "KC_NRST",
+   "expr": "5201",
+   "comment": "MEDIA",
+   "value": 5201
+  },
+  {
+   "name": "KC_MUTE",
+   "expr": "(0x00E2 + MEDIA_SHIFTING)",
+   "comment": "Mute",
+   "value": 10226
+  },
+  {
+   "name": "KC_VOLU",
+   "expr": "(0x00E9 + MEDIA_SHIFTING)",
+   "comment": "Volume Up",
+   "value": 10233
+  },
+  {
+   "name": "KC_VOLD",
+   "expr": "(0x00EA + MEDIA_SHIFTING)",
+   "comment": "Volume Down",
+   "value": 10234
+  },
+  {
+   "name": "KC_MNXT",
+   "expr": "(0x00B5 + MEDIA_SHIFTING)",
+   "comment": "Next Track",
+   "value": 10181
+  },
+  {
+   "name": "KC_MPRV",
+   "expr": "(0x00B6 + MEDIA_SHIFTING)",
+   "comment": "Previous Track",
+   "value": 10182
+  },
+  {
+   "name": "KC_MSTP",
+   "expr": "(0x00B7 + MEDIA_SHIFTING)",
+   "comment": "Stop Track",
+   "value": 10183
+  },
+  {
+   "name": "KC_MPLY",
+   "expr": "(0x00CD + MEDIA_SHIFTING)",
+   "comment": "Play/Pause Track",
+   "value": 10205
+  },
+  {
+   "name": "KC_MFFD",
+   "expr": "(0x00B3 + MEDIA_SHIFTING)",
+   "comment": "Fast Forward",
+   "value": 10179
+  },
+  {
+   "name": "KC_MRWD",
+   "expr": "(0x00B4 + MEDIA_SHIFTING)",
+   "comment": "Rewind",
+   "value": 10180
+  },
+  {
+   "name": "KC_MSEL",
+   "expr": "(0x0183 + MEDIA_SHIFTING)",
+   "comment": "Launch Media Player",
+   "value": 10387
+  },
+  {
+   "name": "KC_EJCT",
+   "expr": "(0x00B8 + MEDIA_SHIFTING)",
+   "comment": "Eject",
+   "value": 10184
+  },
+  {
+   "name": "KC_MPLA",
+   "expr": "(0x00B0 + MEDIA_SHIFTING)",
+   "comment": "Play",
+   "value": 10176
+  },
+  {
+   "name": "KC_MPAU",
+   "expr": "(0x00B1 + MEDIA_SHIFTING)",
+   "comment": "Pause",
+   "value": 10177
+  },
+  {
+   "name": "KC_MREC",
+   "expr": "(0x00B2 + MEDIA_SHIFTING)",
+   "comment": "Record",
+   "value": 10178
+  },
+  {
+   "name": "KC_MRDM",
+   "expr": "(0x00B9 + MEDIA_SHIFTING)",
+   "comment": "Random Play (Shuffle)",
+   "value": 10185
+  },
+  {
+   "name": "KC_MRPT",
+   "expr": "(0x00BC + MEDIA_SHIFTING)",
+   "comment": "Repeat",
+   "value": 10188
+  },
+  {
+   "name": "KC_MAIL",
+   "expr": "(0x018A + MEDIA_SHIFTING)",
+   "comment": "Launch Mail",
+   "value": 10394
+  },
+  {
+   "name": "KC_CALC",
+   "expr": "(0x0192 + MEDIA_SHIFTING)",
+   "comment": "Launch Calculator",
+   "value": 10402
+  },
+  {
+   "name": "KC_MYCM",
+   "expr": "(0x0194 + MEDIA_SHIFTING)",
+   "comment": "Launch My Computer",
+   "value": 10404
+  },
+  {
+   "name": "KC_CPNL",
+   "expr": "(0x019F + MEDIA_SHIFTING)",
+   "comment": "Open Control Panel",
+   "value": 10415
+  },
+  {
+   "name": "KC_WSCH",
+   "expr": "(0x0221 + MEDIA_SHIFTING)",
+   "comment": "Browser Search",
+   "value": 10545
+  },
+  {
+   "name": "KC_WHOM",
+   "expr": "(0x0223 + MEDIA_SHIFTING)",
+   "comment": "Browser Home",
+   "value": 10547
+  },
+  {
+   "name": "KC_WBAK",
+   "expr": "(0x0224 + MEDIA_SHIFTING)",
+   "comment": "Browser Back",
+   "value": 10548
+  },
+  {
+   "name": "KC_WFWD",
+   "expr": "(0x0225 + MEDIA_SHIFTING)",
+   "comment": "Browser Forward",
+   "value": 10549
+  },
+  {
+   "name": "KC_WSTP",
+   "expr": "(0x0226 + MEDIA_SHIFTING)",
+   "comment": "Browser Stop",
+   "value": 10550
+  },
+  {
+   "name": "KC_WREF",
+   "expr": "(0x0227 + MEDIA_SHIFTING)",
+   "comment": "Browser Refresh",
+   "value": 10551
+  },
+  {
+   "name": "KC_WFAV",
+   "expr": "(0x022A + MEDIA_SHIFTING)",
+   "comment": "Browser Favorites",
+   "value": 10554
+  }
+ ]
+}

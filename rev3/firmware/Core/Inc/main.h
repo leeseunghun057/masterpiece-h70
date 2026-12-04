@@ -200,6 +200,10 @@ extern "C" {
 #define KC_TD1   5002 // Switch Layer to 1
 #define KC_BRIU  5100
 #define KC_BRID  5101
+#define KC_RTOG  5102 // RGB 끄기/켜기 (밝기 0 <-> 이전 밝기)
+#define KC_HUEU  5104 // RGB 색상 + (색상환 다음, 끝에서 흰색)
+#define KC_HUED  5105 // RGB 색상 -
+#define KC_F072_DFU 5202 // F072(RGB 컨트롤러)를 USB DFU 모드로 (SEL 펄스 명령)
 #define KC_BOOT  5200
 #define KC_NRST  5201
 
@@ -351,7 +355,7 @@ extern "C" {
 // Port G
 #define GPIOG0_0   0
 #define GPIOG1_0   0
-#define GPIOG2_0   0                           // SW71 (MX75, PG2) REV3 추가: 키 배정 필요
+#define GPIOG2_0   KC_FN1                      // SW71 (MX75, PG2) REV3 추가: Fn (누르는 동안 레이어 1)
 #define GPIOG3_0   KC_LCTL                     // SW61
 #define GPIOG4_0   KC_LSFT                     // SW48
 #define GPIOG5_0   KC_Z                        // SW49
@@ -473,7 +477,7 @@ extern "C" {
 
 #define GPIOG0_1   0
 #define GPIOG1_1   0
-#define GPIOG2_1   0                           // SW71 (MX75, PG2)
+#define GPIOG2_1   KC_FN1                      // SW71 (MX75, PG2) Fn
 #define GPIOG3_1   KC_LCTL                     // SW61
 #define GPIOG4_1   KC_LSFT                     // SW48
 #define GPIOG5_1   0                           // SW49
@@ -483,7 +487,7 @@ extern "C" {
 #define GPIOG9_1   0                           // SW46
 #define GPIOG10_1  0                           // SW20
 #define GPIOG11_1  0                           // SW21
-#define GPIOG12_1  0                           // SW22
+#define GPIOG12_1  KC_F072_DFU                           // SW22
 #define GPIOG13_1  0                           // SW23
 #define GPIOG14_1  0                           // SW24
 #define GPIOG15_1  0                           // SW25
@@ -494,12 +498,34 @@ extern "C" {
 void Error_Handler(void);
 
 /* USER CODE BEGIN EFP */
+void H70_UsbSpeedSelect(PCD_HandleTypeDef *hpcd);
+void H70_UsbLinkWatch(void);
+void H70_HoldTapWatch(void);
+void H70_PendSV(void);
 
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
 #define USB_SEL_Pin GPIO_PIN_1
 #define USB_SEL_GPIO_Port GPIOA
+#define RGB_SEL_Pin GPIO_PIN_2
+#define RGB_SEL_GPIO_Port GPIOA
+#define RGB_D0_Pin GPIO_PIN_4
+#define RGB_D0_GPIO_Port GPIOA
+#define RGB_D1_Pin GPIO_PIN_6
+#define RGB_D1_GPIO_Port GPIOA
+#define RGB_D2_Pin GPIO_PIN_7
+#define RGB_D2_GPIO_Port GPIOA
+#define RGB_D3_Pin GPIO_PIN_4
+#define RGB_D3_GPIO_Port GPIOC
+#define RGB_D4_Pin GPIO_PIN_5
+#define RGB_D4_GPIO_Port GPIOC
+#define RGB_D5_Pin GPIO_PIN_2
+#define RGB_D5_GPIO_Port GPIOB
+#define RGB_D6_Pin GPIO_PIN_11
+#define RGB_D6_GPIO_Port GPIOF
+#define RGB_D7_Pin GPIO_PIN_12
+#define RGB_D7_GPIO_Port GPIOF
 
 /* USER CODE BEGIN Private defines */
 

@@ -47,7 +47,7 @@ extern "C" {
 
 #define USB_HID_CONFIG_DESC_SIZ                    34U
 #define USB_HID_DESC_SIZ                           9U
-#define HID_MOUSE_REPORT_DESC_SIZE                 91U
+#define HID_MOUSE_REPORT_DESC_SIZE                 114U  /* H70 수정: 키보드 + 컨슈머 + 벤더 설정(Feature, Report ID 3) */
 
 #define HID_DESCRIPTOR_TYPE                        0x21U
 #define HID_REPORT_DESC                            0x22U
@@ -140,6 +140,10 @@ uint8_t USBD_HID_SendReport(USBD_HandleTypeDef *pdev, uint8_t *report, uint16_t 
 uint8_t USBD_HID_SendReport(USBD_HandleTypeDef *pdev, uint8_t *report, uint16_t len);
 #endif /* USE_USBD_COMPOSITE */
 uint32_t USBD_HID_GetPollingInterval(USBD_HandleTypeDef *pdev);
+void USBD_HID_TxCompleteCallback(USBD_HandleTypeDef *pdev); /* H70 수정: IN 전송 완료 (USB 인터럽트에서 호출) */
+/* H70 수정: SET_REPORT/GET_REPORT를 앱으로 넘긴다 (type: 1=Input 2=Output 3=Feature, data[0]=Report ID) */
+void     USBD_HID_SetReportCallback(uint8_t type, uint8_t id, const uint8_t *data, uint16_t len);
+uint16_t USBD_HID_GetReportCallback(uint8_t type, uint8_t id, uint8_t *data, uint16_t maxLen);
 
 /**
   * @}

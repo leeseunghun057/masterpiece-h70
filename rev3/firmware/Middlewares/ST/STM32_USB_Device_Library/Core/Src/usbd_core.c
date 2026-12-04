@@ -768,9 +768,16 @@ USBD_StatusTypeDef USBD_LL_DataInStage(USBD_HandleTypeDef *pdev,
   * @param  pdev: device instance
   * @retval status
   */
+/* H70 수정: 호스트가 버스 리셋을 보낼 때 앱에 알린다 (HS 연결 실패 감지용) */
+__weak void USBD_LL_ResetHook(void)
+{
+}
+
 USBD_StatusTypeDef USBD_LL_Reset(USBD_HandleTypeDef *pdev)
 {
   USBD_StatusTypeDef ret = USBD_OK;
+
+  USBD_LL_ResetHook(); /* H70 수정 */
 
   /* Upon Reset call user call back */
   pdev->dev_state = USBD_STATE_DEFAULT;

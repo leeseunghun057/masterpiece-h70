@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MasterPiece 키보드 설정</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="mark">
+    <span class="mark-name" id="mark-name">H70</span>
+    <span class="mark-rev" id="mark-rev">REV3 설정</span>
+  </div>
+  <p class="conn" id="conn" aria-live="polite">연결 안 됨</p>
+  <div class="bar-actions">
+    <button class="btn" id="btn-connect">키보드 연결</button>
+    <button class="btn ghost" id="btn-mock">가짜 장치로 시작</button>
+    <button class="btn ghost" id="btn-disconnect" hidden>연결 끊기</button>
+  </div>
+</header>
+
+<div class="frame">
+  <nav class="rail" aria-label="설정 구역">
+    <button class="rail-item" data-view="keymap" aria-current="page">키 매핑</button>
+    <button class="rail-item" data-view="rgb">RGB</button>
+    <button class="rail-item" data-view="timing">타이밍</button>
+    <button class="rail-item" data-view="keytest">키 입력 시험</button>
+    <button class="rail-item" data-view="tools">상태·도구</button>
+    <div class="rail-save">
+      <p class="dirty" id="dirty" hidden>저장 안 된 변경 있음</p>
+      <button class="btn solid" id="btn-save" disabled>키보드에 저장</button>
+    </div>
+  </nav>
+
+  <main class="stage">
+    <section class="empty" id="empty">
+      <h1>키보드를 연결하세요</h1>
+      <p>Chrome이나 Edge에서 H70 REV3 또는 H22를 USB로 연결한 뒤 <b>키보드 연결</b>을 누릅니다. 키보드 없이 화면만 보려면 <b>가짜 장치로 시작</b>을 누릅니다.</p>
+      <p class="warn" id="nohid" hidden>이 브라우저는 WebHID를 지원하지 않습니다. Chrome 또는 Edge(데스크톱)에서 여세요. 가짜 장치로는 쓸 수 있습니다.</p>
+    </section>
+
+    <!-- 키 매핑 -->
+    <section class="view" id="view-keymap" hidden>
+      <div class="view-head">
+        <h2>키 매핑</h2>
+        <div class="seg" role="radiogroup" aria-label="레이어">
+          <button role="radio" data-layer="0" aria-checked="true">레이어 0</button>
+          <button role="radio" data-layer="1" aria-checked="false">레이어 1 (Fn)</button>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="스페이스 배열" id="seg-bottom">
+          <button role="radio" data-bottom="7u" aria-checked="true">스페이스 7u</button>
+          <button role="radio" data-bottom="6.25u" aria-checked="false">6.25u</button>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Caps 배열" id="seg-caps">
+          <button role="radio" data-caps="1.75u" aria-checked="true">Caps 1.75u</button>
+          <button role="radio" data-caps="1.25u" aria-checked="false">1.25u</button>
+        </div>
+      </div>
+      <p class="notice" id="km-unsupported" hidden>이 펌웨어는 아직 키맵 명령(GET_KEYMAP)을 지원하지 않습니다. 배열만 보여 줍니다.</p>
+      <div class="plate-wrap"><div class="plate" id="plate" role="grid" aria-label="키 배열"></div></div>
+
+      <div class="edit">
+        <div class="keyinfo" id="keyinfo">
+          <p class="hint">배열에서 키를 고르세요.</p>
+        </div>
+        <div class="picker" id="picker">
+          <div class="tabs" role="tablist" id="picker-tabs"></div>
+          <div class="picker-body" id="picker-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RGB -->
+    <section class="view" id="view-rgb" hidden>
+      <div class="view-head"><h2>RGB</h2></div>
+      <p class="notice" id="rgb-unsupported" hidden>이 펌웨어는 아직 RGB 명령(GET_RGB)을 지원하지 않습니다.</p>
+      <div class="lightbar" id="lightbar" aria-hidden="true"><span></span></div>
+      <div class="controls">
+        <div class="ctl">
+          <label for="rgb-hue">색상</label>
+          <input type="range" id="rgb-hue" class="hue" min="0" max="254" step="1">
+          <output id="rgb-hue-out"></output>
+          <button class="btn ghost small" id="rgb-white" aria-pressed="false">흰색</button>
+        </div>
+        <div class="ctl">
+          <label for="rgb-bright">밝기</label>
+          <input type="range" id="rgb-bright" min="0" max="255" step="1">
+          <output id="rgb-bright-out"></output>
+        </div>
+        <div class="ctl">
+          <label for="rgb-max">최대 밝기 상한</label>
+          <input type="range" id="rgb-max" min="0" max="255" step="1">
+          <output id="rgb-max-out"></output>
+        </div>
+        <p class="note" id="rgb-effective"></p>
+        <p class="note">상한은 케이블이 나빠 전압이 떨어질 때 씁니다. 실제로 나가는 밝기는 밝기와 상한 중 작은 값입니다. 밝기 0은 꺼짐입니다.</p>
+      </div>
+    </section>
+
+    <!-- 타이밍 -->
+    <section class="view" id="view-timing" hidden>
+      <div class="view-head"><h2>타이밍</h2></div>
+      <p class="notice" id="timing-unsupported" hidden>이 펌웨어는 아직 타이밍 명령(GET_TIMING)을 지원하지 않습니다.</p>
+      <div class="controls">
+        <div class="ctl">
+          <label for="t-hold">홀드탭 시간</label>
+          <input type="range" id="t-hold" min="50" max="1000" step="10">
+          <span class="num"><input type="number" id="t-hold-n" min="50" max="1000" step="1"> ms</span>
+        </div>
+        <p class="note">홀드탭 키를 이 시간보다 오래 누르면 '길게' 동작이 됩니다. 기본 250 ms.</p>
+        <div class="ctl">
+          <label for="t-deb">디바운스</label>
+          <input type="range" id="t-deb" min="1" max="50" step="1">
+          <span class="num"><input type="number" id="t-deb-n" min="1" max="50" step="1"> ms</span>
+        </div>
+        <p class="note">스위치 접점이 떨리는 동안 입력을 무시하는 시간입니다. 기본 20 ms.</p>
+        <div><button class="btn ghost small" id="t-default">기본값(250 / 20 ms)으로</button></div>
+      </div>
+    </section>
+
+    <!-- 키 입력 시험 -->
+    <section class="view" id="view-keytest" hidden>
+      <div class="view-head">
+        <h2>키 입력 시험</h2>
+        <div class="seg" role="radiogroup" aria-label="시험 방식">
+          <button role="radio" data-ktmode="pc" aria-checked="true">PC가 받은 입력</button>
+          <button role="radio" data-ktmode="hw" aria-checked="false">스위치 상태</button>
+        </div>
+        <button class="btn ghost small" id="kt-clear">기록 지우기</button>
+      </div>
+      <p class="notice" id="kt-hw-unsupported" hidden>이 펌웨어는 아직 스위치 상태 명령(GET_SWITCHES)을 지원하지 않습니다. PC가 받은 입력으로 시험합니다.</p>
+      <div class="kt-stats">
+        <p class="kt-count"><span id="kt-seen">0</span><span class="kt-total"> / <span id="kt-total">70</span> 키 확인</span></p>
+        <p class="kt-last" id="kt-last" aria-live="polite">키보드의 키를 하나씩 눌러 보세요.</p>
+      </div>
+      <div class="plate-wrap"><div class="plate kt" id="plate-test" aria-label="키 입력 시험 배열"></div></div>
+      <p class="note" id="kt-note"></p>
+    </section>
+
+    <!-- 상태·도구 -->
+    <section class="view" id="view-tools" hidden>
+      <div class="view-head"><h2>상태·도구</h2></div>
+      <div class="tools">
+        <div class="block">
+          <h3>키보드</h3>
+          <dl class="info" id="info"></dl>
+          <button class="btn ghost small" id="btn-echo">연결 시험(ECHO)</button>
+          <p class="note" id="echo-out"></p>
+        </div>
+        <div class="block">
+          <h3>설정</h3>
+          <div class="stack">
+            <button class="btn ghost" id="btn-defaults">펌웨어 기본값으로 되돌리기</button>
+            <button class="btn ghost" id="btn-reload">저장된 설정 다시 읽기</button>
+            <button class="btn ghost" id="btn-export">설정을 JSON으로 내보내기</button>
+            <label class="btn ghost file">JSON에서 가져오기<input type="file" id="file-import" accept=".json,application/json"></label>
+          </div>
+          <p class="note">되돌리기와 가져오기는 키보드에 바로 반영되고, 저장해야 전원을 꺼도 남습니다.</p>
+        </div>
+        <div class="block">
+          <h3>펌웨어 업데이트 모드</h3>
+          <div class="stack">
+            <button class="btn danger" id="btn-dfu-h723">H723을 DFU로 보내기</button>
+            <button class="btn danger" id="btn-dfu-f072">F072(RGB)를 DFU로 보내기</button>
+          </div>
+          <p class="note" id="dfu-note">H723은 키보드 연결이 끊기고 DFU 장치(STM32 BOOTLOADER)로 잡힙니다. STM32CubeProgrammer의 Start(0x08000000)나 USB 다시 꽂기로 돌아옵니다. F072는 J9 USB로 따로 잡힙니다.</p>
+        </div>
+        <div class="block wide">
+          <h3>통신 기록</h3>
+          <ol class="log" id="log"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="confirm">
+  <form method="dialog">
+    <h3 id="confirm-title"></h3>
+    <p id="confirm-body"></p>
+    <div class="dlg-actions">
+      <button class="btn ghost" value="cancel">취소</button>
+      <button class="btn danger" value="ok" id="confirm-ok"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="kle">
+  <form method="dialog">
+    <h3>KLE로 키캡 폭 불러오기</h3>
+    <p>keyboard-layout-editor.com의 Raw data를 붙여 넣거나 JSON 파일을 고릅니다. 키 중심이 PCB 키와 0.3u 안에 맞는 키만 폭을 가져옵니다.</p>
+    <textarea id="kle-text" rows="8" spellcheck="false" placeholder='["Esc","1","2"],&#10;[{w:1.5},"Tab","Q"]'></textarea>
+    <input type="file" id="kle-file" accept=".json,.txt,application/json">
+    <p class="note" id="kle-out"></p>
+    <div class="dlg-actions">
+      <button class="btn ghost" value="cancel">닫기</button>
+      <button class="btn solid" value="apply" id="kle-apply">폭 적용</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
